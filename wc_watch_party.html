@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>World Cup Watch Parties – IAFC Overnight Camp 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0e1a;font-family:'Open Sans',sans-serif;color:#fff;min-height:100vh}
+
+.hero{background:linear-gradient(135deg,#0d1b3e 0%,#0a2a6e 50%,#1a0a3e 100%);padding:30px 20px 22px;text-align:center;position:relative;overflow:hidden;border-bottom:3px solid #f5a623}
+.hero::before{content:'⚽';font-size:200px;position:absolute;top:-40px;right:-40px;opacity:.05;transform:rotate(20deg)}
+.hero::after{content:'🏆';font-size:160px;position:absolute;bottom:-50px;left:-20px;opacity:.04}
+.tag{display:inline-block;background:#f5a623;color:#0a0e1a;font-family:'Oswald',sans-serif;font-weight:700;font-size:11px;letter-spacing:2.5px;padding:4px 14px;border-radius:20px;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,7vw,60px);letter-spacing:3px;line-height:1;color:#fff;margin-bottom:5px}
+.hero h1 span{color:#f5a623}
+.hero-sub{font-family:'Oswald',sans-serif;font-size:14px;color:#a8c0f0;letter-spacing:1px;margin-bottom:10px}
+.hero-camp{display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:7px 18px;font-family:'Oswald',sans-serif;font-size:12px;color:#d0e4ff;letter-spacing:1px}
+.hero-camp strong{color:#f5a623}
+
+/* ATL BANNER */
+.atl-banner{background:linear-gradient(135deg,#4a0072 0%,#1a0a3e 100%);border-bottom:3px solid #ce93d8;padding:0 14px 14px}
+.atl-title{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 0 10px;font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,4vw,26px);letter-spacing:3px;color:#fff}
+.atl-title span{color:#ce93d8}
+.atl-cards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.atl-card{background:rgba(255,255,255,0.07);border:1px solid rgba(206,147,216,0.4);border-radius:10px;padding:12px 15px;flex:1;min-width:210px;max-width:310px}
+.atl-card a{text-decoration:none;color:inherit}
+.atl-card a:hover .atl-match-teams{text-decoration:underline;color:#e1bee7}
+.atl-date{font-family:'Oswald',sans-serif;font-size:10px;color:#ce93d8;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.atl-match-teams{font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;color:#fff;line-height:1.2;transition:color .2s}
+.atl-vs{color:#9c5cb4;font-weight:400;font-size:11px;margin:0 4px}
+.atl-meta{font-size:10px;color:#b39dbe;margin-top:3px}
+.atl-overlap{margin-top:8px;background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.25);border-radius:6px;padding:5px 9px}
+.atl-ol-lbl{font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:1.5px;color:#f5a623;text-transform:uppercase;margin-bottom:1px}
+.atl-ol-val{font-family:'Oswald',sans-serif;font-size:11px;color:#ffe082;font-weight:600}
+
+/* LEGEND */
+.legend-row{display:flex;justify-content:center;gap:16px;margin:14px 0 6px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:10px;color:#7a90b8;letter-spacing:.5px}
+.ldot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* SCHEDULE */
+.wrap{max-width:740px;margin:0 auto;padding:18px 12px 36px}
+.hint{background:linear-gradient(135deg,#1a2a5e,#0d1b3e);border:1px solid #2a3a70;border-radius:8px;padding:10px 16px;text-align:center;margin-bottom:18px;font-family:'Oswald',sans-serif;font-size:11px;color:#a8c0f0;letter-spacing:.5px;line-height:1.7}
+.hint strong{color:#f5a623}
+
+.day-block{margin-bottom:22px}
+.day-lbl{display:inline-flex;flex-direction:column;background:#1a2a5e;border-left:4px solid #f5a623;padding:6px 13px;border-radius:0 6px 6px 0;margin-bottom:9px}
+.day-lbl.usa-d{border-left-color:#e53935;background:#2a1010}
+.day-lbl.atl-d{border-left-color:#ce93d8;background:#1a0a2e}
+.day-lbl .dow{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:#f5a623;line-height:1}
+.day-lbl.usa-d .dow{color:#ff8a80}
+.day-lbl.atl-d .dow{color:#ce93d8}
+.day-lbl .ddate{font-family:'Oswald',sans-serif;font-size:10px;color:#a8c0f0;letter-spacing:1px}
+
+.games{display:flex;flex-direction:column;gap:6px}
+
+.gc{background:#111827;border:1px solid #1e2d50;border-radius:9px;overflow:hidden;transition:border-color .2s,transform .15s}
+.gc:hover{border-color:#3a5080;transform:translateY(-1px)}
+.gc.usa{border-color:#e53935;background:#1a0d0d}
+.gc.usa:hover{border-color:#ff6659}
+.gc.atl{border-color:#9c27b0;background:#130a1e}
+.gc.atl:hover{border-color:#ce93d8}
+
+.gc-link{display:block;text-decoration:none;color:inherit}
+.gc-top{display:flex;align-items:stretch;min-height:58px}
+
+.gc-t{min-width:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 4px;background:rgba(255,255,255,0.04);border-right:1px solid #1e2d50;flex-shrink:0}
+.gc-t .hr{font-family:'Bebas Neue',sans-serif;font-size:16px;color:#f5a623;letter-spacing:1px;line-height:1}
+.gc.usa .gc-t .hr{color:#ff8a80}
+.gc.atl .gc-t .hr{color:#ce93d8}
+.gc-t .ap{font-size:8px;color:#566880;font-family:'Oswald',sans-serif;letter-spacing:1px}
+
+.gc-m{flex:1;padding:7px 10px;display:flex;flex-direction:column;justify-content:center}
+.pill{display:inline-block;font-family:'Oswald',sans-serif;font-size:8px;font-weight:700;letter-spacing:1.5px;padding:2px 7px;border-radius:3px;margin-bottom:3px;text-transform:uppercase}
+.pill.usa-p{background:#e53935;color:#fff}
+.pill.atl-p{background:#7b1fa2;color:#fff}
+.gc-m .teams{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;color:#e8f0ff;line-height:1.3}
+.gc-m .teams .vs{color:#4a5f8a;font-weight:400;font-size:10px;margin:0 3px}
+.gc-m .meta{font-size:10px;color:#566880;margin-top:1px}
+
+.gc-fl{display:flex;gap:2px;align-items:center;padding:0 8px;flex-shrink:0}
+.gc-fl span{font-size:16px}
+
+.cb{background:rgba(245,166,35,0.07);border-top:1px solid rgba(245,166,35,0.18);padding:5px 10px 5px 54px;display:flex;align-items:center;gap:6px}
+.cb .cbl{font-family:'Oswald',sans-serif;font-size:8px;letter-spacing:1.5px;color:#f5a623;text-transform:uppercase;white-space:nowrap}
+.cb .cbv{font-family:'Oswald',sans-serif;font-size:11px;color:#ffe082;font-weight:600}
+
+.click-hint{font-size:9px;color:#3a5080;font-family:'Oswald',sans-serif;letter-spacing:1px;text-align:right;padding:3px 8px 4px;border-top:1px solid #161f30}
+
+.foot{text-align:center;padding-top:12px;border-top:1px solid #1e2d50;font-size:10px;color:#3a4f70;font-family:'Oswald',sans-serif;letter-spacing:1px;line-height:2}
+.foot a{color:#4a6090;text-decoration:none}
+.foot a:hover{color:#a8c0f0}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">⚽ Inter Atlanta FC Overnight Camp 2026</div>
+  <h1>World Cup <span>Watch Parties</span></h1>
+  <div class="hero-sub">June 14 – 20, 2026 &nbsp;·&nbsp; Darlington School, Rome, GA</div>
+  <div class="hero-camp">Campers + Coaches + Counselors — All Together 🏕️ &nbsp; <strong>Live at Camp</strong></div>
+</div>
+
+<!-- ATL BANNER -->
+<div class="atl-banner">
+  <div class="atl-title">📍 World Cup Games <span>In Atlanta</span> During Camp Week</div>
+  <div class="atl-cards">
+    <div class="atl-card">
+      <a href="https://www.espn.com/soccer/match/_/gameId/760432" target="_blank" rel="noopener">
+        <div class="atl-date">Mon · June 15 · 12:00 PM ET</div>
+        <div class="atl-match-teams">Spain <span class="atl-vs">vs</span> Cape Verde</div>
+        <div class="atl-meta">Group H · Mercedes-Benz Stadium, Atlanta 🏟️ · FOX</div>
+      </a>
+      <div class="atl-overlap">
+        <div class="atl-ol-lbl">⛺ Camp at kickoff</div>
+        <div class="atl-ol-val">🏃 Tech Session → 🍽 Lunch (11:30 AM)</div>
+      </div>
+    </div>
+    <div class="atl-card">
+      <a href="https://www.espn.com/soccer/match/_/gameId/760451" target="_blank" rel="noopener">
+        <div class="atl-date">Thu · June 18 · 12:00 PM ET</div>
+        <div class="atl-match-teams">Czechia <span class="atl-vs">vs</span> South Africa</div>
+        <div class="atl-meta">Group A · Mercedes-Benz Stadium, Atlanta 🏟️ · Telemundo/Peacock</div>
+      </a>
+      <div class="atl-overlap">
+        <div class="atl-ol-lbl">⛺ Camp at kickoff</div>
+        <div class="atl-ol-val">🏃 Tech Session → 🍽 Lunch (11:30 AM)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="wrap">
+  <div class="hint">All times Eastern. <strong>Click any match</strong> for the full ESPN match page. <strong style="color:#ff8a80">🇺🇸 USA in red</strong> · <strong style="color:#ce93d8">📍 Atlanta games in purple</strong><br>Gold bar = what your camper is doing at that same moment.</div>
+  <div class="legend-row">
+    <div class="leg"><div class="ldot" style="background:#e53935"></div>USA MATCH</div>
+    <div class="leg"><div class="ldot" style="background:#9c27b0"></div>IN ATLANTA</div>
+    <div class="leg"><div class="ldot" style="background:#1e2d50;border:1px solid #2a3a60"></div>GROUP STAGE</div>
+  </div>
+
+  <!-- JUNE 14 -->
+  <div class="day-block">
+    <div class="day-lbl"><div class="dow">Sunday · June 14</div><div class="ddate">CAMP OPENS · CHECK-IN 2:00 PM</div></div>
+    <div class="games">
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760428" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">1 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Germany <span class="vs">vs</span> Curaçao</div><div class="meta">Group E · NRG Stadium, Houston · FOX</div></div><div class="gc-fl"><span>🇩🇪</span><span>🇨🇼</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">Families en route — Check-In opens at 2:00 PM</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760433" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">4 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Netherlands <span class="vs">vs</span> Japan</div><div class="meta">Group F · AT&amp;T Stadium, Dallas · FOX</div></div><div class="gc-fl"><span>🇳🇱</span><span>🇯🇵</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">Check-In / Orientation — meeting coaches & cabin mates</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760429" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">7 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Ivory Coast <span class="vs">vs</span> Ecuador</div><div class="meta">Group E · Lincoln Financial Field, Philadelphia · FS1</div></div><div class="gc-fl"><span>🇨🇮</span><span>🇪🇨</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ Large-Sided Games Under the Lights (7:00 PM) 🔥</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760434" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">10 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Sweden <span class="vs">vs</span> Tunisia</div><div class="meta">Group F · Estadio BBVA, Monterrey · FS1</div></div><div class="gc-fl"><span>🇸🇪</span><span>🇹🇳</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🚿 Showers & Free Time (8:30) → 💤 Lights Out (9:30 PM)</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <!-- JUNE 15 -->
+  <div class="day-block">
+    <div class="day-lbl atl-d"><div class="dow">Monday · June 15</div><div class="ddate">📍 ATLANTA HOME GAME DAY</div></div>
+    <div class="games">
+      <div class="gc atl"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760432" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">12 PM</div><div class="ap">ET</div></div><div class="gc-m"><span class="pill atl-p">📍 In Atlanta</span><div class="teams">Spain <span class="vs">vs</span> Cape Verde</div><div class="meta">Group H · Mercedes-Benz Stadium, Atlanta · FOX</div></div><div class="gc-fl"><span>🇪🇸</span><span>🇨🇻</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🏃 Tech Session wrapping up → 🍽 Lunch at 11:30 AM</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760436" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">3 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Belgium <span class="vs">vs</span> Egypt</div><div class="meta">Group G · Lumen Field, Seattle · FOX</div></div><div class="gc-fl"><span>🇧🇪</span><span>🇪🇬</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">😴 Rest & Break (2:00) → ⚽ Tactical Field Session (3:00 PM)</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760431" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">6 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Saudi Arabia <span class="vs">vs</span> Uruguay</div><div class="meta">Group H · Hard Rock Stadium, Miami · FS1</div></div><div class="gc-fl"><span>🇸🇦</span><span>🇺🇾</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ Under the Lights (7:00 PM) 🔥</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760437" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">9 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Iran <span class="vs">vs</span> New Zealand</div><div class="meta">Group G · SoFi Stadium, Los Angeles · FS1</div></div><div class="gc-fl"><span>🇮🇷</span><span>🇳🇿</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🚿 Showers & Free Time (8:30) → 💤 Lights Out (9:30 PM)</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <!-- JUNE 16 -->
+  <div class="day-block">
+    <div class="day-lbl"><div class="dow">Tuesday · June 16</div><div class="ddate">FULL CAMP DAY</div></div>
+    <div class="games">
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760445" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">6 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Iraq <span class="vs">vs</span> Norway</div><div class="meta">Group I · Gillette Stadium, Boston · Telemundo/Peacock</div></div><div class="gc-fl"><span>🇮🇶</span><span>🇳🇴</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ Under the Lights (7:00 PM) 🔥</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760449" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">9 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Argentina <span class="vs">vs</span> Algeria</div><div class="meta">Group J · Arrowhead Stadium, Kansas City · FS1</div></div><div class="gc-fl"><span>🇦🇷</span><span>🇩🇿</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🚿 Showers & Free Time — 📺 Watch Party candidate! Argentina fans unite 🙌</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <!-- JUNE 17 -->
+  <div class="day-block">
+    <div class="day-lbl"><div class="dow">Wednesday · June 17</div><div class="ddate">SESSION TRANSITION · CHECK-OUT 11 AM / NEW ARRIVALS CHECK-IN 2 PM</div></div>
+    <div class="games">
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760455" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">1 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Portugal <span class="vs">vs</span> DR Congo</div><div class="meta">Group K · NRG Stadium, Houston · FS1</div></div><div class="gc-fl"><span>🇵🇹</span><span>🇨🇩</span></div></div><div class="cb"><span>🔄</span><span class="cbl">Camp:</span><span class="cbv">Session transition — June 14–17 campers check out; seamless handoff for full-week campers</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760458" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">4 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">England <span class="vs">vs</span> Croatia</div><div class="meta">Group L · AT&amp;T Stadium, Dallas · FOX</div></div><div class="gc-fl"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span>🇭🇷</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🆕 June 17–20 campers checking in (2 PM) — 📺 Watch Party while settling in!</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760459" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">7 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Ghana <span class="vs">vs</span> Panama</div><div class="meta">Group L · BMO Field, Toronto · Telemundo/Peacock</div></div><div class="gc-fl"><span>🇬🇭</span><span>🇵🇦</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ First Night Under the Lights for new campers! 🔥</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <!-- JUNE 18 -->
+  <div class="day-block">
+    <div class="day-lbl atl-d"><div class="dow">Thursday · June 18</div><div class="ddate">📍 ATLANTA HOME GAME DAY</div></div>
+    <div class="games">
+      <div class="gc atl"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760451" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">12 PM</div><div class="ap">ET</div></div><div class="gc-m"><span class="pill atl-p">📍 In Atlanta</span><div class="teams">Czechia <span class="vs">vs</span> South Africa</div><div class="meta">Group A · Mercedes-Benz Stadium, Atlanta · Telemundo/Peacock</div></div><div class="gc-fl"><span>🇨🇿</span><span>🇿🇦</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🏃 Tech Session wrapping up → 🍽 Lunch at 11:30 AM</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760447" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">3 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Switzerland <span class="vs">vs</span> Bosnia &amp; Herz.</div><div class="meta">Group B · SoFi Stadium, Los Angeles · FS1</div></div><div class="gc-fl"><span>🇨🇭</span><span>🇧🇦</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">😴 Rest & Break (2:00) → ⚽ Tactical Field Session (3:00 PM)</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760448" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">6 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Canada <span class="vs">vs</span> Qatar</div><div class="meta">Group B · BC Place, Vancouver · FS1</div></div><div class="gc-fl"><span>🇨🇦</span><span>🇶🇦</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ Under the Lights (7:00 PM) 🔥</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760452" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">9 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Mexico <span class="vs">vs</span> South Korea</div><div class="meta">Group A · Estadio Akron, Guadalajara · FOX</div></div><div class="gc-fl"><span>🇲🇽</span><span>🇰🇷</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🚿 Showers & Free Time — 📺 Watch Party candidate! Mexico fans at camp 🙌</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <!-- JUNE 19 -->
+  <div class="day-block">
+    <div class="day-lbl usa-d"><div class="dow">Friday · June 19</div><div class="ddate">🇺🇸 USA MATCH DAY — THE BIG ONE</div></div>
+    <div class="games">
+      <div class="gc usa"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760442" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">3 PM</div><div class="ap">ET</div></div><div class="gc-m"><span class="pill usa-p">🇺🇸 USA — MUST WATCH</span><div class="teams">🇺🇸 USA <span class="vs">vs</span> Australia 🇦🇺</div><div class="meta">Group D · Lumen Field, Seattle · FOX</div></div></div><div class="cb"><span>🎉</span><span class="cbl">Camp:</span><span class="cbv">😴 Rest Break (2 PM) → 📺 CAMP-WIDE USA WATCH PARTY — Red, White & Blue Day! 🇺🇸🏕️</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760454" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">6 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Scotland <span class="vs">vs</span> Morocco</div><div class="meta">Group C · Gillette Stadium, Boston · Telemundo/Peacock</div></div><div class="gc-fl"><span>🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span>🇲🇦</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ Under the Lights (7:00 PM) 🔥</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760453" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">9 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Brazil <span class="vs">vs</span> Haiti</div><div class="meta">Group C · Lincoln Financial Field, Philadelphia · FOX</div></div><div class="gc-fl"><span>🇧🇷</span><span>🇭🇹</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🚿 Showers & Free Time — 📺 Watch Party: Brazil vs Haiti for the night owls! 🌙</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <!-- JUNE 20 -->
+  <div class="day-block">
+    <div class="day-lbl"><div class="dow">Saturday · June 20</div><div class="ddate">LAST FULL DAY (June 17–20 Session)</div></div>
+    <div class="games">
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760464" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">1 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Netherlands <span class="vs">vs</span> Sweden</div><div class="meta">Group F · NRG Stadium, Houston · FOX</div></div><div class="gc-fl"><span>🇳🇱</span><span>🇸🇪</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Lunch (11:30) → 🎮 Group Activities: Pool, FIFA Xbox, Kickball (12:30 PM)</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760462" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">4 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Germany <span class="vs">vs</span> Ivory Coast</div><div class="meta">Group E · BMO Field, Toronto · FOX</div></div><div class="gc-fl"><span>🇩🇪</span><span>🇨🇮</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">😴 Rest & Break (2:00) → ⚽ Tactical Field Session (3:00 PM)</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760463" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">8 PM</div><div class="ap">ET</div></div><div class="gc-m"><div class="teams">Ecuador <span class="vs">vs</span> Curaçao</div><div class="meta">Group E · Arrowhead Stadium, Kansas City · FS1</div></div><div class="gc-fl"><span>🇪🇨</span><span>🇨🇼</span></div></div><div class="cb"><span>⛺</span><span class="cbl">Camp:</span><span class="cbv">🍽 Dinner (5:30) → ⚽ Final Night Under the Lights — Last night of camp! 🔥🎉</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+
+      <div class="gc"><a class="gc-link" href="https://www.espn.com/soccer/match/_/gameId/760465" target="_blank" rel="noopener"><div class="gc-top"><div class="gc-t"><div class="hr">12 AM</div><div class="ap">late</div></div><div class="gc-m"><div class="teams">Tunisia <span class="vs">vs</span> Japan</div><div class="meta">Group F · Estadio BBVA, Monterrey · ✨ Historic Match #1,000 in WC history!</div></div><div class="gc-fl"><span>🇹🇳</span><span>🇯🇵</span></div></div><div class="cb"><span>💤</span><span class="cbl">Camp:</span><span class="cbv">Lights Out (9:30 PM) — campers resting up for checkout day!</span></div><div class="click-hint">↗ View match on ESPN</div></a></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>🏕️ INTER ATLANTA FC OVERNIGHT CAMP · DARLINGTON SCHOOL, ROME, GA<br>
+    All World Cup times Eastern · Camp schedule: <a href="https://afeigl.github.io/Overnight-Camps/overnight-camp-infographic%20final.html" target="_blank">IAFC 2026 Overnight Camps ↗</a><br>
+    🇺🇸 <strong style="color:#ff8a80">USA vs. Australia · FRIDAY JUNE 19 · 3:00 PM ET · FOX · WATCH PARTY AT CAMP!</strong><br>
+    Match links courtesy of ESPN · Subject to broadcast availability on-site</p>
+  </div>
+</div>
+
+</body>
+</html>
